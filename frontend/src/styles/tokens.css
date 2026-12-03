@@ -1,0 +1,61 @@
+/*
+ * Bonita GIKI design tokens — the ONLY place raw colour values may appear.
+ * Components use Tailwind utilities generated from these (bg-brand-pink,
+ * text-primary, ...) or the shadcn semantic variables mapped below.
+ *
+ * Phase 1 sets the palette and shadcn mapping; Phase 2 refines typography,
+ * spacing, shadows and motion tokens.
+ */
+
+:root {
+  /* Brand palette (CLAUDE.md §4) */
+  --brand-brown-dark: #443025;
+  --brand-brown: #7f5836;
+  --brand-brown-muted: #aa7f66;
+  --brand-pink: #ec9c9d;
+  --brand-yellow: #f2cf2a;
+
+  /* Neutrals */
+  --brand-cream: #fff9f3; /* page background */
+  --brand-surface: #ffffff;
+  --brand-sand: #f5ede5; /* muted background */
+
+  /* Status (functional, not decorative) */
+  --status-danger: #b3261e;
+  --status-success: #17663a;
+
+  /* shadcn/ui semantic variables mapped onto the brand palette */
+  --background: var(--brand-cream);
+  --foreground: var(--brand-brown-dark);
+  --card: var(--brand-surface);
+  --card-foreground: var(--brand-brown-dark);
+  --popover: var(--brand-surface);
+  --popover-foreground: var(--brand-brown-dark);
+  --primary: var(--brand-brown-dark);
+  --primary-foreground: var(--brand-cream);
+  --secondary: var(--brand-pink);
+  --secondary-foreground: var(--brand-brown-dark);
+  --muted: var(--brand-sand);
+  --muted-foreground: var(--brand-brown);
+  --accent: var(--brand-yellow);
+  --accent-foreground: var(--brand-brown-dark);
+  --destructive: var(--status-danger);
+  --border: color-mix(in oklch, var(--brand-brown-muted) 35%, transparent);
+  --input: color-mix(in oklch, var(--brand-brown-muted) 45%, transparent);
+  --ring: var(--brand-brown);
+  --radius: 1rem;
+
+  /* Elevation: warm brown-tinted shadows instead of grey */
+  --shadow-color: 25 30% 20%;
+  --elevation-soft: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 6px 18px -6px hsl(var(--shadow-color) / 0.14);
+  --elevation-lift: 0 2px 4px hsl(var(--shadow-color) / 0.06), 0 22px 48px -16px hsl(var(--shadow-color) / 0.28);
+
+  /* Fluid display sizes for editorial headings (min, preferred, max) */
+  --type-display-xl: clamp(2.75rem, 1.6rem + 5.2vw, 5.75rem);
+  --type-display-lg: clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
+  --type-display-md: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
+
+  /* Layout */
+  --header-height: 4.5rem;
+  --content-max: 76rem;
+}
